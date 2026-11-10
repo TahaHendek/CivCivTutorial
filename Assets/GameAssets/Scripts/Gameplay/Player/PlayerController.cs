@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     
+    private StateController stateController;
     private Rigidbody playerRigidBody;
 
     private float horizontalInput, verticalInput;
@@ -19,6 +20,8 @@ public class PlayerController : MonoBehaviour
     [Header("Jump Settings")]
     [SerializeField] private KeyCode jumpKey;
     [SerializeField] private float jumpForce;
+    [SerializeField] private float airMultiplier;
+    [SerializeField] private float airDrag;
     [SerializeField] private bool canJump;
     [SerializeField] private float jumpCooldown;
 
@@ -37,6 +40,7 @@ public class PlayerController : MonoBehaviour
 
 
     private void Awake() {
+        stateController = GetComponent<StateController>();
         playerRigidBody = GetComponent<Rigidbody>();
         playerRigidBody.freezeRotation = true;
     }
@@ -44,6 +48,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         SetInput();
+        SetStates();
         SetPlayerDrag();
         LimitPlayerSpeed();
     }
@@ -61,12 +66,10 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown(slideKey))
         {
             isSliding = true;
-            Debug.Log("Sliding");
         }
         else if (Input.GetKeyDown(movementKey))
         {
             isSliding = false;
-            Debug.Log("Moving");
         }
         else if (Input.GetKey(jumpKey) && canJump && OnGround())
         {
@@ -77,18 +80,43 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void SetStates()
+    {
+        var movementDirection = GetMovementDirection();
+        var isGrounded = OnGround();
+        var isSliding = IsSliding();
+        var currentState = stateController.GetCurrentState();
+
+        var newState = currentState switch
+        {
+            _ when movementDirection == Vector3.zero && isGrounded && !isSliding => PlayerState.Idle,
+            _ when movementDirection != Vector3.zero && isGrounded && !isSliding => PlayerState.Move,
+            _ when movementDirection != Vector3.zero && isGrounded && isSliding => PlayerState.Slide,
+            _ when movementDirection == Vector3.zero && isGrounded && isSliding => PlayerState.SlideIdle,
+            _ when !canJump && !isGrounded => PlayerState.Jump,
+            _ => currentState
+        };
+
+        if (newState != currentState)
+        {
+            stateController.ChangeState(newState);
+        }
+    }
+
     private void SetPlayerMovement()
     {
         movementDirection = orientationTransform.forward * verticalInput + orientationTransform.right * horizontalInput;
+
+        float forceMultiplier = stateController.GetCurrentState() switch
+        {
+            PlayerState.Move => 1f,
+            PlayerState.Slide => slideMultiplier,
+            PlayerState.Jump => airMultiplier,
+            _ => 1f
+        };
+
+        playerRigidBody.AddForce(movementDirection.normalized * movementSpeed * forceMultiplier, ForceMode.Force);
         
-        if (isSliding)
-        {
-            playerRigidBody.AddForce(movementDirection.normalized * movementSpeed * slideMultiplier, ForceMode.Force);
-        }
-        else
-        {
-            playerRigidBody.AddForce(movementDirection.normalized * movementSpeed, ForceMode.Force);
-        }
     }
 
     private void SetPlayerJump()
@@ -120,14 +148,23 @@ public class PlayerController : MonoBehaviour
 
     private void SetPlayerDrag()
     {
-        if (isSliding)
+        playerRigidBody.linearDamping = stateController.GetCurrentState() switch
         {
-            playerRigidBody.linearDamping = slideDrag;
-        }
-        else
-        {
-            playerRigidBody.linearDamping = groundDrag;
-        }
+            PlayerState.Move => groundDrag,
+            PlayerState.Slide => slideDrag,
+            PlayerState.Jump => airDrag,
+            _ => playerRigidBody.linearDamping
+        };
+    }
+
+    private Vector3 GetMovementDirection()
+    {
+        return movementDirection.normalized;
+    }
+
+    private bool IsSliding()
+    {
+        return isSliding;
     }
 
 }

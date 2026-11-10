@@ -844,9 +844,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4b7332a94fb1e644a59ffe657e19507, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCameraController
-  playerTransform: {fileID: 0}
-  orientationTransform: {fileID: 0}
-  playerVisualTransform: {fileID: 0}
+  playerTransform: {fileID: 1952782700}
+  orientationTransform: {fileID: 110442135}
+  playerVisualTransform: {fileID: 23777970}
+  rotationSpeed: 7
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
