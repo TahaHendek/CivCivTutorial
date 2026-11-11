@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    
+    public event Action OnPlayerJumped;
+
     private StateController stateController;
     private Rigidbody playerRigidBody;
 
@@ -121,6 +123,7 @@ public class PlayerController : MonoBehaviour
 
     private void SetPlayerJump()
     {
+        OnPlayerJumped?.Invoke();
         playerRigidBody.linearVelocity = new Vector3(playerRigidBody.linearVelocity.x, 0f, playerRigidBody.linearVelocity.z);
         playerRigidBody.AddForce(transform.up * jumpForce, ForceMode.Impulse);
     }
