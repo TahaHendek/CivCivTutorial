@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
     private StateController stateController;
     private Rigidbody playerRigidBody;
 
+    private float startingMovementSpeed, startingJumpForce;
+
     private float horizontalInput, verticalInput;
 
     private Vector3 movementDirection;
@@ -45,6 +47,9 @@ public class PlayerController : MonoBehaviour
         stateController = GetComponent<StateController>();
         playerRigidBody = GetComponent<Rigidbody>();
         playerRigidBody.freezeRotation = true;
+
+        startingMovementSpeed = movementSpeed;
+        startingJumpForce = jumpForce;
     }
 
     private void Update()
@@ -138,16 +143,6 @@ public class PlayerController : MonoBehaviour
             playerRigidBody.linearVelocity = new Vector3(limittedVelocity.x, playerRigidBody.linearVelocity.y, limittedVelocity.z);
         }
     }
-    
-    private void ResetJump()
-    {
-        canJump = true;
-    }
-
-    private bool OnGround()
-    {
-        return Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, groundLayer);
-    }
 
     private void SetPlayerDrag()
     {
@@ -158,6 +153,18 @@ public class PlayerController : MonoBehaviour
             PlayerState.Jump => airDrag,
             _ => playerRigidBody.linearDamping
         };
+    }
+    
+    private void ResetJump()
+    {
+        canJump = true;
+    }
+
+    #region Helper Functions
+
+    private bool OnGround()
+    {
+        return Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, groundLayer);
     }
 
     private Vector3 GetMovementDirection()
@@ -170,4 +177,27 @@ public class PlayerController : MonoBehaviour
         return isSliding;
     }
 
+    public void SetMovementSpeed(float speed, float duration)
+    {
+        movementSpeed += speed;
+        Invoke(nameof(ResetMovementSpeed), duration);
+    }
+
+    private void ResetMovementSpeed()
+    {
+        movementSpeed = startingMovementSpeed;
+    }
+
+    public void SetJumpForce(float force, float duration)
+    {
+        jumpForce += force;
+        Invoke(nameof(ResetJumpForce), duration);
+    }
+
+    private void ResetJumpForce()
+    {
+        jumpForce = startingJumpForce;
+    }
+    
+    #endregion
 }
