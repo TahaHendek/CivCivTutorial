@@ -6,7 +6,7 @@ public class PlayerController : MonoBehaviour
     public event Action OnPlayerJumped;
 
     private StateController stateController;
-    private Rigidbody playerRigidBody;
+    private Rigidbody playerRigidbody;
 
     private float startingMovementSpeed, startingJumpForce;
 
@@ -45,8 +45,8 @@ public class PlayerController : MonoBehaviour
 
     private void Awake() {
         stateController = GetComponent<StateController>();
-        playerRigidBody = GetComponent<Rigidbody>();
-        playerRigidBody.freezeRotation = true;
+        playerRigidbody = GetComponent<Rigidbody>();
+        playerRigidbody.freezeRotation = true;
 
         startingMovementSpeed = movementSpeed;
         startingJumpForce = jumpForce;
@@ -122,36 +122,36 @@ public class PlayerController : MonoBehaviour
             _ => 1f
         };
 
-        playerRigidBody.AddForce(movementDirection.normalized * movementSpeed * forceMultiplier, ForceMode.Force);
+        playerRigidbody.AddForce(movementDirection.normalized * movementSpeed * forceMultiplier, ForceMode.Force);
         
     }
 
     private void SetPlayerJump()
     {
         OnPlayerJumped?.Invoke();
-        playerRigidBody.linearVelocity = new Vector3(playerRigidBody.linearVelocity.x, 0f, playerRigidBody.linearVelocity.z);
-        playerRigidBody.AddForce(transform.up * jumpForce, ForceMode.Impulse);
+        playerRigidbody.linearVelocity = new Vector3(playerRigidbody.linearVelocity.x, 0f, playerRigidbody.linearVelocity.z);
+        playerRigidbody.AddForce(transform.up * jumpForce, ForceMode.Impulse);
     }
 
     private void LimitPlayerSpeed()
     {
-        Vector3 flatVelocity = new Vector3(playerRigidBody.linearVelocity.x, 0f, playerRigidBody.linearVelocity.z);
+        Vector3 flatVelocity = new Vector3(playerRigidbody.linearVelocity.x, 0f, playerRigidbody.linearVelocity.z);
 
         if (flatVelocity.magnitude > movementSpeed)
         {
             Vector3 limittedVelocity = flatVelocity.normalized * movementSpeed;
-            playerRigidBody.linearVelocity = new Vector3(limittedVelocity.x, playerRigidBody.linearVelocity.y, limittedVelocity.z);
+            playerRigidbody.linearVelocity = new Vector3(limittedVelocity.x, playerRigidbody.linearVelocity.y, limittedVelocity.z);
         }
     }
 
     private void SetPlayerDrag()
     {
-        playerRigidBody.linearDamping = stateController.GetCurrentState() switch
+        playerRigidbody.linearDamping = stateController.GetCurrentState() switch
         {
             PlayerState.Move => groundDrag,
             PlayerState.Slide => slideDrag,
             PlayerState.Jump => airDrag,
-            _ => playerRigidBody.linearDamping
+            _ => playerRigidbody.linearDamping
         };
     }
     
@@ -197,6 +197,11 @@ public class PlayerController : MonoBehaviour
     private void ResetJumpForce()
     {
         jumpForce = startingJumpForce;
+    }
+
+    public Rigidbody GetPlayerRigidbody()
+    {
+        return playerRigidbody;
     }
     
     #endregion
