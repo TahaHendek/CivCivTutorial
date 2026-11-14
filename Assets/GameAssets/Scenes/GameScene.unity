@@ -1755,9 +1755,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f91bf100248e26943a10ecbceef75697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RottenWheatCollectible
+  wheatDesignSO: {fileID: 11400000, guid: eaefa633db242d348ba89a2eda4c8ade, type: 2}
   playerController: {fileID: 1952782703}
-  movementDecreaseSpeed: -25
-  resetBoostDuration: 5
 --- !u!1 &1143605347
 GameObject:
   m_ObjectHideFlags: 0
@@ -2290,9 +2289,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4bd3467e28017f499f6b0e9ba7734d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HolyWheatCollectible
+  wheatDesignSO: {fileID: 11400000, guid: e00f883f427f97341b41302be30449b9, type: 2}
   playerController: {fileID: 1952782703}
-  forceIncrease: 8
-  resetBoostDuration: 5
 --- !u!1 &1580329236
 GameObject:
   m_ObjectHideFlags: 0
@@ -2782,9 +2780,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce7d993607aa37240b2f9f0a3c6b17b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoldWheatCollectible
+  wheatDesignSO: {fileID: 11400000, guid: f2ed09fabacdf4749aeb8f98cc654bf6, type: 2}
   playerController: {fileID: 1952782703}
-  movementIncreaseSpeed: 15
-  resetBoostDuration: 5
 --- !u!1 &2009788696
 GameObject:
   m_ObjectHideFlags: 0

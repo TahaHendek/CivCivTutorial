@@ -2,14 +2,13 @@ using UnityEngine;
 
 public class RottenWheatCollectible : MonoBehaviour, ICollectible
 {
-    [SerializeField] private PlayerController playerController;
+    [SerializeField] private WheatDesignSO wheatDesignSO;
 
-   [SerializeField] private float movementDecreaseSpeed;
-   [SerializeField] private float resetBoostDuration;
+    [SerializeField] private PlayerController playerController;
 
    public void Collect()
     {
-        playerController.SetMovementSpeed(movementDecreaseSpeed, resetBoostDuration);
+        playerController.SetMovementSpeed(wheatDesignSO.IncreaseDecreaseMultiplier, wheatDesignSO.ResetBoostDuration);
         Destroy(this.gameObject);
     }
 }
