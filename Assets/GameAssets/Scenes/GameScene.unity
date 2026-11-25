@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 896fe09c49b73a44ead00a982ee46e6b, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -965,7 +965,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: dcb1420a47fe4044ca134f1ef9ba0911, type: 2}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8066995978108770610, guid: 69ef6ec9a0720ab4181a382ad028a657, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69ef6ec9a0720ab4181a382ad028a657, type: 3}
@@ -1532,6 +1533,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7bd74bdc319eed44987e6c015ddef49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
+  playerHealthUI: {fileID: 1981180928}
   maxHealth: 3
 --- !u!1001 &306405351
 PrefabInstance:
@@ -3900,6 +3902,7 @@ MonoBehaviour:
   eggCounterUI: {fileID: 1182404210}
   winLoseUI: {fileID: 129826147}
   maxEggCount: 5
+  delay: 0.5
 --- !u!1 &637615729
 GameObject:
   m_ObjectHideFlags: 0
@@ -9262,7 +9265,7 @@ GameObject:
   - component: {fileID: 1952782706}
   - component: {fileID: 1952782702}
   - component: {fileID: 1952782701}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9402,6 +9405,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f19dff39677afdf4993a0976287771ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractionController
+  playerVisualTransform: {fileID: 23777970}
 --- !u!1 &1955828120
 GameObject:
   m_ObjectHideFlags: 0
