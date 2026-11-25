@@ -48,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GoldWheatCollectible
   wheatDesignSO: {fileID: 11400000, guid: f2ed09fabacdf4749aeb8f98cc654bf6, type: 2}
   playerController: {fileID: 0}
+  playerStateUI: {fileID: 0}
 --- !u!65 &7095848388936698448
 BoxCollider:
   m_ObjectHideFlags: 0
