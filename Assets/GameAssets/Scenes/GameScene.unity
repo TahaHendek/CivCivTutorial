@@ -3907,8 +3907,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3423bd1c9c6949c4785d7e195fa5582d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  catController: {fileID: 1910818985}
   eggCounterUI: {fileID: 1182404210}
   winLoseUI: {fileID: 129826147}
+  playerHealthUI: {fileID: 1981180928}
   maxEggCount: 5
   delay: 0.5
 --- !u!1 &637615729
@@ -5754,7 +5756,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1685632376790543476, guid: f072223f80ed4964a9c60dd23ba6924c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.16
+      value: -17.21
       objectReference: {fileID: 0}
     - target: {fileID: 1685632376790543476, guid: f072223f80ed4964a9c60dd23ba6924c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5762,7 +5764,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1685632376790543476, guid: f072223f80ed4964a9c60dd23ba6924c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 36.83
+      value: 34.66
       objectReference: {fileID: 0}
     - target: {fileID: 1685632376790543476, guid: f072223f80ed4964a9c60dd23ba6924c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9051,6 +9053,7 @@ GameObject:
   - component: {fileID: 1910818980}
   - component: {fileID: 1910818985}
   - component: {fileID: 1910818984}
+  - component: {fileID: 1910818986}
   - component: {fileID: 1910818982}
   - component: {fileID: 1910818981}
   - component: {fileID: 1910818983}
@@ -9069,14 +9072,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1910818979}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5.7079, y: -6.425441, z: 36.19123}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 629109252183108024}
   m_Father: {fileID: 1804844970}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &1910818981
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9119,7 +9122,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -9179,8 +9182,21 @@ MonoBehaviour:
   patrolRadius: 28
   waitTime: 6.75
   maxDestinationAttempts: 50
-  chaseDistanceThreshold: 2.25
-  chaseDistance: 2.75
+  chaseDistanceThreshold: -1.5
+  chaseDistance: 2
+--- !u!114 &1910818986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910818979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e9e6654ce3d68748b21800e52980eb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatAnimationController
+  catAnimator: {fileID: 629109252183108025}
 --- !u!1 &1912948855
 GameObject:
   m_ObjectHideFlags: 0
@@ -10363,6 +10379,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 629109252183108024}
+  - component: {fileID: 629109252183108025}
   m_Layer: 0
   m_Name: CatVisual
   m_TagString: Untagged
@@ -10457,7 +10474,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 283967726470918914}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -10465,7 +10482,29 @@ Transform:
   - {fileID: 7380669134100118805}
   - {fileID: 1925472157181103315}
   m_Father: {fileID: 1910818980}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!95 &629109252183108025
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283967726470918914}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c23472b818daf31409ebbd817a09e04e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &645349740594054012
 Transform:
   m_ObjectHideFlags: 0
@@ -10601,7 +10640,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8806400222133020774, guid: 5f63780ba5d4ced419162f6057c8bbaf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.13
+      value: -17.43
       objectReference: {fileID: 0}
     - target: {fileID: 8806400222133020774, guid: 5f63780ba5d4ced419162f6057c8bbaf, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10609,7 +10648,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8806400222133020774, guid: 5f63780ba5d4ced419162f6057c8bbaf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 40.61
+      value: 37.36
       objectReference: {fileID: 0}
     - target: {fileID: 8806400222133020774, guid: 5f63780ba5d4ced419162f6057c8bbaf, type: 3}
       propertyPath: m_LocalRotation.w
