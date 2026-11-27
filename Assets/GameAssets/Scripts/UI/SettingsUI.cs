@@ -1,4 +1,5 @@
 using DG.Tweening;
+using MaskTransitions;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,6 +27,10 @@ public class SettingsUI : MonoBehaviour
 
         settingsButton.onClick.AddListener(OnSettingsButtonClicked);
         resumeButton.onClick.AddListener(OnResumeButtonClicked);
+        mainMenuButton.onClick.AddListener(() =>
+        {
+            TransitionManager.Instance.LoadLevel(Consts.SceneNames.MENU_SCENE);
+        });
     }
 
     private void OnSettingsButtonClicked()
