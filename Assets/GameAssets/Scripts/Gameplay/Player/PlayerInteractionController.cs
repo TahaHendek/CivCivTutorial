@@ -34,6 +34,8 @@ public class PlayerInteractionController : MonoBehaviour
         if (other.TryGetComponent<IDamageable>(out var damageable))
         {
             damageable.GiveDamage(playerRigidbody, playerVisualTransform);
+
+            CameraShake.Instance.ShakeCamera(1f, 0.5f);
         }
     }
 }
