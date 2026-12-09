@@ -4069,6 +4069,10 @@ MonoBehaviour:
   soundButton: {fileID: 1955828122}
   resumeButton: {fileID: 1603419162}
   mainMenuButton: {fileID: 1603286023}
+  musicActiveSprite: {fileID: 21300000, guid: 572d015c0604b0b49b09265a1072b1d4, type: 3}
+  musicPassiveSprite: {fileID: 21300000, guid: 5f1b2ea972b168448b4c057a28eb7f2a, type: 3}
+  soundActiveSprite: {fileID: 21300000, guid: b70c31f4b7494cf40ad2dfcb839120cf, type: 3}
+  soundPassiveSprite: {fileID: 21300000, guid: 11231ee54f9eb5948b175a2a69b0d050, type: 3}
   animationDuration: 0.3
 --- !u!1001 &628493092
 PrefabInstance:

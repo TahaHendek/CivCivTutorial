@@ -16,14 +16,26 @@ public class SettingsUI : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button mainMenuButton;
 
+    [Header("Sprites")]
+    [SerializeField] private Sprite musicActiveSprite;
+    [SerializeField] private Sprite musicPassiveSprite;
+    [SerializeField] private Sprite soundActiveSprite;
+    [SerializeField] private Sprite soundPassiveSprite;
+
     [Header("Settings")]
     [SerializeField] private float animationDuration;
 
     private Image blackBackgroundImage;
 
+    private bool isMusicActive;
+    private bool isSoundActive;
+
     private void Awake() {
         blackBackgroundImage = blackBackgroundObject.GetComponent<Image>();
         settingsPopupObject.transform.localScale = Vector3.zero;
+
+        isMusicActive = true;
+        isSoundActive = true;
 
         settingsButton.onClick.AddListener(OnSettingsButtonClicked);
         resumeButton.onClick.AddListener(OnResumeButtonClicked);
@@ -32,6 +44,9 @@ public class SettingsUI : MonoBehaviour
             AudioManager.Instance.Play(SoundType.TransitionSound);
             TransitionManager.Instance.LoadLevel(Consts.SceneNames.MENU_SCENE);
         });
+
+        musicButton.onClick.AddListener(OnMusicButtonClicked);
+        soundButton.onClick.AddListener(OnSoundButtonClicked);
     }
 
     private void OnSettingsButtonClicked()
@@ -59,5 +74,27 @@ public class SettingsUI : MonoBehaviour
             blackBackgroundObject.SetActive(false);
             settingsPopupObject.SetActive(false); 
         });
+    }
+
+    private void OnMusicButtonClicked()
+    {
+        AudioManager.Instance.Play(SoundType.ButtonClickSound);
+
+        isMusicActive = !isMusicActive;
+
+        musicButton.image.sprite = isMusicActive ? musicActiveSprite : musicPassiveSprite;
+
+        BackgroundMusic.Instance.SetMusicMute(!isMusicActive);
+    }
+
+    private void OnSoundButtonClicked()
+    {
+        AudioManager.Instance.Play(SoundType.ButtonClickSound);
+
+        isSoundActive = !isSoundActive;
+
+        soundButton.image.sprite = isSoundActive ? soundActiveSprite : soundPassiveSprite;
+
+        AudioManager.Instance.SetSoundEffectsMute(!isSoundActive);
     }
 }
