@@ -26,6 +26,8 @@ public class GoldWheatCollectible : MonoBehaviour, ICollectible
 
         CameraShake.Instance.ShakeCamera(0.5f, 0.5f);
 
+        AudioManager.Instance.Play(SoundType.PickupGoodSound);
+
         Destroy(this.gameObject);
     }
 }

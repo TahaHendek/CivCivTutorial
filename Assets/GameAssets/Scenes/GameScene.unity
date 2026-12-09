@@ -1870,6 +1870,68 @@ MonoBehaviour:
   orientationTransform: {fileID: 110442135}
   playerVisualTransform: {fileID: 23777970}
   rotationSpeed: 7
+--- !u!1001 &340565701
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1852147508}
+    m_Modifications:
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 35.50016
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.74526
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.8617802
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7372427165268694833, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+--- !u!4 &340565702 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 363885847807988808, guid: d377cf032c16d0746b876b6d44a57416, type: 3}
+  m_PrefabInstance: {fileID: 340565701}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &345854746
 GameObject:
   m_ObjectHideFlags: 0
@@ -2536,6 +2598,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 432259915}
+  - component: {fileID: 432259920}
   - component: {fileID: 432259918}
   - component: {fileID: 432259917}
   - component: {fileID: 432259916}
@@ -2670,6 +2733,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &432259920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432259914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1 &434099842
 GameObject:
   m_ObjectHideFlags: 0
@@ -2679,6 +2754,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 434099843}
+  - component: {fileID: 434099848}
   - component: {fileID: 434099846}
   - component: {fileID: 434099845}
   - component: {fileID: 434099844}
@@ -2813,6 +2889,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &434099848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434099842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1 &466110513
 GameObject:
   m_ObjectHideFlags: 0
@@ -3144,6 +3232,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 525030349}
+  - component: {fileID: 525030354}
   - component: {fileID: 525030352}
   - component: {fileID: 525030351}
   - component: {fileID: 525030350}
@@ -3279,6 +3368,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &525030354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525030348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1 &532399873
 GameObject:
   m_ObjectHideFlags: 0
@@ -4549,6 +4650,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 757720844}
+  - component: {fileID: 757720849}
   - component: {fileID: 757720847}
   - component: {fileID: 757720846}
   - component: {fileID: 757720845}
@@ -4684,6 +4786,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &757720849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 757720843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1 &786308909
 GameObject:
   m_ObjectHideFlags: 0
@@ -5075,6 +5189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 913929888}
+  - component: {fileID: 913929893}
   - component: {fileID: 913929891}
   - component: {fileID: 913929890}
   - component: {fileID: 913929889}
@@ -5210,6 +5325,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &913929893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913929887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1 &921420889
 GameObject:
   m_ObjectHideFlags: 0
@@ -7560,6 +7687,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1603286022}
+  - component: {fileID: 1603286027}
   - component: {fileID: 1603286025}
   - component: {fileID: 1603286024}
   - component: {fileID: 1603286023}
@@ -7695,6 +7823,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1603286027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603286021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1 &1603419160
 GameObject:
   m_ObjectHideFlags: 0
@@ -7704,6 +7844,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1603419161}
+  - component: {fileID: 1603419166}
   - component: {fileID: 1603419164}
   - component: {fileID: 1603419163}
   - component: {fileID: 1603419162}
@@ -7839,6 +7980,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1603419166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603419160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1001 &1614972428
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8839,6 +8992,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1762564998}
+  - component: {fileID: 1762565003}
   - component: {fileID: 1762565001}
   - component: {fileID: 1762565000}
   - component: {fileID: 1762564999}
@@ -8974,6 +9128,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1762565003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762564997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1 &1804844969
 GameObject:
   m_ObjectHideFlags: 0
@@ -9157,6 +9323,7 @@ Transform:
   - {fileID: 969389632}
   - {fileID: 630400602}
   - {fileID: 1194248687}
+  - {fileID: 340565702}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1860252157
@@ -9941,6 +10108,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1955828121}
+  - component: {fileID: 1955828126}
   - component: {fileID: 1955828124}
   - component: {fileID: 1955828123}
   - component: {fileID: 1955828122}
@@ -10075,6 +10243,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1955828126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955828120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac18b6c18ec0be47b339b884076eccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverController
 --- !u!1001 &1971427318
 PrefabInstance:
   m_ObjectHideFlags: 0

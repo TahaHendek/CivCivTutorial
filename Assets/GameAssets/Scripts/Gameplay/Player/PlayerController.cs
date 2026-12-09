@@ -91,10 +91,10 @@ public class PlayerController : MonoBehaviour
         }
         else if (Input.GetKey(jumpKey) && canJump && OnGround())
         {
-            //Zıplama İşlemi Gerçekleşecek
             canJump = false;
             SetPlayerJump();
             Invoke(nameof(ResetJump), jumpCooldown);
+            AudioManager.Instance.Play(SoundType.JumpSound);
         }
     }
 

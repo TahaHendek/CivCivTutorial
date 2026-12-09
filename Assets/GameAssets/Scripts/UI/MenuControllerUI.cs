@@ -11,11 +11,13 @@ public class MenuControllerUI : MonoBehaviour
     private void Awake() {
         playButton.onClick.AddListener(() =>
         {
+            AudioManager.Instance.Play(SoundType.TransitionSound);
             TransitionManager.Instance.LoadLevel(Consts.SceneNames.GAME_SCENE);
         });
 
         quitButton.onClick.AddListener(() =>
         {
+            AudioManager.Instance.Play(SoundType.ButtonClickSound);
             Debug.Log("Quiting The Game!");
             Application.Quit();
         });

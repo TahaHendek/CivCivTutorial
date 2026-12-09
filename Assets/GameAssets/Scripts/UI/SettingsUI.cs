@@ -29,12 +29,15 @@ public class SettingsUI : MonoBehaviour
         resumeButton.onClick.AddListener(OnResumeButtonClicked);
         mainMenuButton.onClick.AddListener(() =>
         {
+            AudioManager.Instance.Play(SoundType.TransitionSound);
             TransitionManager.Instance.LoadLevel(Consts.SceneNames.MENU_SCENE);
         });
     }
 
     private void OnSettingsButtonClicked()
     {
+        AudioManager.Instance.Play(SoundType.ButtonClickSound);
+
         GameManager.Instance.ChangeGameState(GameState.Pause);
 
         blackBackgroundObject.SetActive(true);
@@ -46,6 +49,8 @@ public class SettingsUI : MonoBehaviour
 
     private void OnResumeButtonClicked()
     {
+        AudioManager.Instance.Play(SoundType.ButtonClickSound);
+
         blackBackgroundImage.DOFade(0f, animationDuration).SetEase(Ease.Linear);
         settingsPopupObject.transform.DOScale(0f, animationDuration).SetEase(Ease.OutExpo).OnComplete(() =>
         {
